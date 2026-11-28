@@ -3,17 +3,20 @@
 
 :root {
     --background: #0F1F1E;
+    --dark-background: #070e0d;
     --light-green: #CAEA79;
     --green: #9DEF54;
     --olive: #93BC16;
     --cyan: #18F9EA;
     --turquoise: #34A48F;
+    --font-color: #838383;
 
 }
 
 
 body {
-    background: var(--background);
+    background: var(--dark-background);
+    color: var(--font-color);
 }
 
 .pixel-font {
@@ -25,19 +28,23 @@ body {
 
 h1 {
     color: var(--green);
+    margin-top:3em;
 }
 
 table {
     border-collapse: separate;
     border-spacing: 0;
+    margin-top:3em;
 }
 
 tr.quiz-question td {
     padding: 15px 0x 10px;
+    font-size: 1.2em;
+    text-align: left;
 }
 
 tr.quiz-answers td{
-    padding: 10px 0px 45px 0px;
+    padding: 20px 0px 55px 0px;
 }
 
 input.q1{
@@ -54,10 +61,14 @@ input.q3{
     width: 1.5em;
 }
 
+input[type='radio'] {
+    border: 2px solid var(--olive);
+}
+
 input[type='radio']:hover:before {
   border-radius: 50%;
   opacity: 1;
-  background: var(--turquoise);
+  accent-color: var(--olive);
 }
 
 input[type='radio']:before {
@@ -68,12 +79,52 @@ input[type='radio']:before {
   margin: 10%; /* Keeping margin only 10% */
   padding: 10%; /* Increase the inner area for pushing the border out of the circle */
   border-radius: 50%;
-    transition-duration: 0.2s;
+  transition-duration: 0.2s;
+  color: var(--dark-background);
+  background-color: var(--dark-background);
 }
 
 input[type='radio']:checked {
-  background: var(--turquoise);
+  accent-color: var(--olive);
+    background-color:transparent;
 }
 input[type='radio']:checked:before {
-  background: var(--turquoise);
+  accent-color: var(--cyan);
+        background-color:transparent;
+
+}
+
+/* https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Aligning_items */
+.box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.results {
+    width: 90%;
+    text-align: justify;
+    line-height: 2em;
+}
+
+h2 {
+    font-size: 0.8em;
+    font-weight: normal;
+    color: var(--light-green);
+    margin-top:-1.5em;
+}
+
+@media (min-width: 800px) {
+    .results {
+        width: 30%;
+    }
+}
+
+.nav_bar a {
+    color: var(--turquoise);
+    text-decoration: none;
+    padding: 0 0.5em 0 0.5em;
+}
+.nav_bar a:hover {
+    color: var(--cyan);
 }

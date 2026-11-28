@@ -4,6 +4,7 @@ from backend.utils.images import create_collage_for_author
 from backend.utils.aura import create_authors_aura_image, create_authors_aura_image_new
 from backend.utils.wrapped_image import create_wrapped_for_author
 from backend.classes.Work import Work
+from backend.utils.quiz import generate_types_dict, generate_dict, calculate_user_result
 import os
 import random
 import json
@@ -44,6 +45,11 @@ def remove_user(response):
 def log(author, message):
     updates[author].append(message)
 
+
+@app.route("/about")
+def about():
+    return render_template("about.html")
+
 @app.route("/status/<author>")
 def get_status(author):
     return jsonify(updates.get(author, []))
@@ -61,16 +67,17 @@ def quiz():
 
 @app.route("/quiz-result", methods=['POST'])
 def submit_form():
-    with open ('backend/quiz/questions.csv', mode='r', encoding='utf-8') as file_q:
-        with open ('backend/quiz/description.csv', mode='r', encoding='utf-8') as file_d:
-            questions = csv.DictReader(file_q)
-            descriptions = csv.DictReader(file_d)
-            user_answers = request.form.get('user_answers')
-            answers = request.form.to_dict()
-            answers = request.form.to_dict()
-            print(answers)
-            return render_template("quiz_results.html", descriptions=descriptions, user_answers=user_answers)
-
+    answers = {f"q{i}": request.form.get(f"q{i}", "") for i in range (1,21)}
+    print(f"anwers: {answers}")
+    types_dict = generate_types_dict("/Users/v/code/author_wrapped/backend/quiz/types.csv")
+    questions_dict = generate_dict("/Users/v/code/author_wrapped/backend/quiz/questions.csv")
+    result_meaning_dict = generate_dict("/Users/v/code/author_wrapped/backend/quiz/description.csv")
+    your_result, your_type = calculate_user_result(answers, types_dict, questions_dict, result_meaning_dict)
+    print(your_type)
+    print(your_result)
+    x = " ⬪ ".join(your_result)
+    x = x.lower()
+    return render_template("quiz_results.html", your_result=x, your_type=your_type[0])
 
 
 @app.route("/backend/images/generated_images/<path:filename>")

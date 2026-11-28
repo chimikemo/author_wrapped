@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ao3 author's wrapped</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='quiz.css') }}">
+
+</head>
+<body>
+
+<div class="container box">
+
+    <div class="main-site">
+
+    <div>
+        <h1 class="pixel-font">about this</h1>
+        {% include 'navbar.html' %}
+        <p>made by chimive @adoroestrelitas</p>
+
+        <p>big thank you to: ade, amanda, ana, merk</p>
+
+
+        <button id="regular-button">spoil the magic, i wanna know how it works</button>
+        <div id="regular" style="display: none">
+            <p>TL;DR: the more accurately you tag your fic, the more accurate your results will be!</p>
+
+            <p>the site visits your AO3 url and goes through all of your <b>public</b> works posted in <b>2026</b>.
+
+            everything is done based on the <b>tags</b> you added to your work. <b>there is no AI involved.</b> </p>
+
+
+            <p>i went over ~450 popular tags and grouped them into different categories.</p>
+            <p>e.g.: happy ending and found family map into <b>hope</b>. grief and whump map into <b>hurt</b>.</p>
+            <p>your moodboard and aura are generated based on the most frequent categories in your works. there's a little more to it, but thats the gist of the thing.</p>
+            <p>if your fic doesn't have any tags, there's some number magic to choose your images.</p>
+        </div>
+        <button id="nerd-button">i'm a big nerd</button>
+        <div id="nerd" style="display: none">
+
+            <p>this site is (very crudely) built in <b>python</b>, using <b>flask</b> and <b>jinja templates</b>
+            to render the different pages. the code is hosted on <b>pythonanywhere</b> on a low-price tier (which is why it isn't available all year round #stingy).</p>
+
+            <p>all images were sourced manually from <b>pinterest</b> --  i did my best to avoid AI and fanart, but I can't be 100% (specially with stuff outside of my fandom (jjk)) </p>
+
+            <p>your final result images are generated pythonically with <b>pillow</b> and <b>wand</b>, and overlays are done using <b>blend_modes</b>.</p>
+
+            <p>there's a little <b>javascript</b> to make the silly messages while the wrapped loads, but
+            don't ask me how that shit works it's 2025 me who wrote it.</p>
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+<script>
+
+    const buttonNerd = document.getElementById("nerd-button")
+    const buttonRegular = document.getElementById("regular-button")
+    let showNerd = false;
+    let showRegular = false;
+    //function to show div
+    //https://stackoverflow.com/questions/71623781/displaying-the-text-when-the-button-is-clicked-in-javascript
+    function showNerdDiv() {
+        var div = document.getElementById("nerd");
+        showNerd = !showNerd;
+        if (showNerd) {
+            div.style.display = "block";
+        }
+        else {
+            div.style.display = "none";
+        }
+    }
+    function showRegularDiv() {
+        var div = document.getElementById("regular");
+        showNerd = !showNerd;
+        if (showNerd) {
+            div.style.display = "block";
+        }
+        else {
+            div.style.display = "none";
+        }
+    }
+    buttonNerd.addEventListener("click", showNerdDiv);
+    buttonRegular.addEventListener("click", showRegularDiv);
+</script>
+
+
+</body>
+</html>

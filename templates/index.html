@@ -3,13 +3,17 @@
 <head>
     <title>ao3 author's wrapped</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='quiz.css') }}">
 </head>
 <body>
 
 <div class="container">
+
     <div class="main-site">
 
-        <h1>hi, stranger!</h1>
+        <h1 class="pixel-font">hi, stranger!</h1>
+        {% include 'navbar.html' %}
+
         <p>welcome to the 2025 ao3 author's wrapped!</p>
 
         <input type="text" id="usernameInput" placeholder="ao3 user or user/pseuds/pseud_you_use">
