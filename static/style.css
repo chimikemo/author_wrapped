@@ -1,6 +1,4 @@
 body {
-    background: black;
-    color: white;
     font-family: Arial, sans-serif;
     display: flex;
     justify-content: center;
@@ -21,13 +19,13 @@ body {
     height: 50vh;
     min-height: 200px;
     width: 70vh;
-    color: white;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
     padding: 1rem;
+    line-height: 2em;
 }
 
 input {

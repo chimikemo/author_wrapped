@@ -13,6 +13,11 @@
 
 }
 
+b {
+    color: var(--olive);
+    font-weight: normal;
+}
+
 
 body {
     background: var(--dark-background);
