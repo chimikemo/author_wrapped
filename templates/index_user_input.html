@@ -32,14 +32,13 @@
                 <li><b>right click</b></li>
                 <li>click on "<b>View page source</b>"</li>
                 <li><b>copy</b> the ENTIRE CONTENT (<b>ctrl + a</b> and <b>ctrl + c</b>)</li>
-                <li><b>paste it</b> below:</li>
+                <li><b>paste it</b> below</li>
+                <i>if you have more <b>than one page of works in 2026</b>, repeat the process for every page, pasting all results one below the other. </i>
             </ol>
             <textarea placeholder="your HTML goes here" label="my_html" id="userHTML" name="userHTML" style="min-height: 100px !important" required></textarea>
             <button id="generateWrappedFromText" onclick ="randomQuote()">generate your wrapped!</button>
         </form>
-        <p id="result"></p>
-        <div id="quotebox" class="status-box"></div>
-        <div class="row" id="quotebox">
+        <p id="waitMessage"></p>
   <div class="text-center">
   </div>
 </div>
@@ -51,7 +50,7 @@
   const button = document.getElementById('questionBtn');
   const usernameInput = document.getElementById('usernameInput');
   const userUrl = document.getElementById('userUrl');
-  const statusBox = document.getElementById('statusBox');
+  const waitMessage = document.getElementById('waitMessage');
   const submitButton = document.getElementById('generateWrappedFromText');
   const userForm = document.getElementById('userForm')
   let author = '';
@@ -59,42 +58,18 @@
 
   usernameInput.addEventListener('input', (event) => {
       author = event.target.value;
-      userUrl.innerHTML = `<a href="https://archiveofourown.org/users/${author}/works?page=1" target="_blank">https://archiveofourown.org/users/${author}/works?page=1"</a>`
+      userUrl.innerHTML = `<a href="https://archiveofourown.org/users/${author}/works?page=1" target="_blank">https://archiveofourown.org/users/${author}/works?page=1</a>`
 
   })
 
   function displayUserUrl()
   {
       author = usernameInput.value;
-      document.getElementById("userUrl").innerHTML = `<a href="https://archiveofourown.org/users/${author}/works?page=1" target="_blank">https://archiveofourown.org/users/${author}/works?page=1</a> `;
+      userUrl.innerHTML = `<a href="https://archiveofourown.org/users/${author}/works?page=1" target="_blank">https://archiveofourown.org/users/${author}/works?page=1</a> `;
   }
 
-// Source - https://stackoverflow.com/a/37244896
-// Posted by pzp
-// Retrieved 2026-11-28, License - CC BY-SA 3.0
-
-var $quoteBox = document.getElementById('quotebox');
-
-var quotesList = [
-  {
-    quote: "Planting popcorn does not produce more popcorn",
-  }, {
-    quote: "White whale, bad whale",
-  }, {
-    quote: "Use the strobe function to disorientate your attacker",
-  }, {
-    quote: "Apply liberally to your erogenous zones",
-  }, {
-    quote: "Help me, I'm bleaching",
-  }
-];
-
-userForm.addEventListener('submit', function randomQuote() {
-  var randIdx = Math.floor(Math.random() * quotesList.length);
-  var randQuote = quotesList[randIdx];
-  setInterval(function () {
-      $quoteBox.innerHTML +=  `<p>${quotesList[idx].quote}</p>`, 3000
-  });
+    userForm.addEventListener('submit', function () {
+    waitMessage.innerHTML =  "<b>wrapped started!</b> this should take a few seconds";
 
 });
 </script>
