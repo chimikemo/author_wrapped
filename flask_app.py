@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request, jsonify, send_from_directory, url_for, session, redirect, current_app
-from backend.utils.retriever import find_items
+from backend.utils.retriever import find_items, retrieve_page, find_items_from_text, apply_matching
 from backend.utils.images import create_collage_for_author
 from backend.utils.aura import create_authors_aura_image, create_authors_aura_image_new
 from backend.utils.wrapped_image import create_wrapped_for_author
@@ -11,6 +11,7 @@ import json
 from collections import defaultdict, deque
 import time
 import csv
+from bs4 import BeautifulSoup
 
 updates = defaultdict(list)
 
@@ -54,10 +55,13 @@ def about():
 def get_status(author):
     return jsonify(updates.get(author, []))
 
+#@app.route("/")
+#def home():
+#    return render_template("index.html")
+
 @app.route("/")
 def home():
-    return render_template("index.html")
-
+    return render_template("index_user_input.html")
 
 @app.route("/quiz")
 def quiz():
@@ -84,6 +88,77 @@ def submit_form():
 def serve_generated_image(filename):
     base_dir = os.path.join(current_app.root_path, "backend", "images", "generated_images")
     return send_from_directory(base_dir, filename)
+
+@app.route("/test_from_text", methods=[ "POST", "GET"])
+def get_works_from_html():
+    if request.method == "POST":
+        author_name = request.form.get("usernameInput")
+        text_html = request.form.get("userHTML")
+        print(f"author name: {author_name}")
+        if text_html is None:
+            return
+        soup = BeautifulSoup(text_html, 'html.parser')
+        items = apply_matching(soup, "works")
+        list_of_works = [Work(i, author_name) for i in items]
+        shortened_author_name = author_name.split("/")[-1]
+        if len(list_of_works) == 0:
+            return jsonify({"error": f"Author {author_name} has no works"}), 404
+        log(author_name, "filtering out works from 2026...")
+
+        works_2026 = [l for l in list_of_works if "2026" in l.date]
+
+        if works_2026:
+            list_of_works = works_2026
+            print("This author published in 2026 -- proceeding with only works frm this year")
+        else:
+            print("This author hasn't published in 2026 -- proceeding with historical wrapped")
+
+        os.makedirs(f"backend/images/generated_images/{shortened_author_name}", exist_ok=True)
+
+        colors = ["blue", "pink", "orange", "purple", "green", "red"]
+        color = random.choice(colors)
+
+        log(author_name, f"it has been (scientifically) determined that {author_name}'s color is {color}")
+
+        geometric_bg = f"backend/images/geometric/{color}.png"
+        gradient_bg = f"backend/images/gradients/{color}.jpg"
+
+        json_tags = json.load(open("backend/maps/aura.json", "r"))
+
+        log(author_name, f"using advanced math and science to generate {author_name}'s moodboard....")
+
+        create_collage_for_author(
+            list_of_works,
+            json_tags,
+            1024,
+            f"backend/images/generated_images/{shortened_author_name}/collage.png",
+            gradient_bg
+        )
+
+        log(author_name, "moodboard completed!")
+        log(author_name, f"using astrology and calculus to determine {author_name}'s aura...")
+
+        create_authors_aura_image_new(list_of_works, shortened_author_name, gradient_bg, geometric_bg)
+
+        log(author_name, "aura completed!")
+        log(author_name, f"for the grand finale, generate {author_name}'s wrapped!")
+
+        create_wrapped_for_author(list_of_works, shortened_author_name, geometric_bg, gradient_bg)
+
+        collage_url = url_for(
+            "serve_generated_image",
+            filename=f"{shortened_author_name}/collage.png"
+        )
+        aura_url = url_for(
+            "serve_generated_image",
+            filename=f"{shortened_author_name}/aura.png"
+        )
+        wrapped_url = url_for(
+            "serve_generated_image",
+            filename=f"{shortened_author_name}/wrapped.png"
+        )
+        return render_template("wrapped_result.html", collage=collage_url, wrapped=wrapped_url, aura=aura_url, author=shortened_author_name)
+
 
 @app.route("/test", methods=["POST"])
 def create_authors_images():

@@ -16,17 +16,15 @@ body {
 }
 
 .main-site{
-    height: 50vh;
-    min-height: 200px;
     width: 70vh;
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: center;
-    text-align: center;
+    text-align: justify !important;
     padding: 1rem;
     line-height: 2em;
 }
+
 
 input {
     padding: 10px;
@@ -112,8 +110,6 @@ button:hover {
     max-height: 70vh;
     width: auto;
     height: auto;
-    object-fit: contain;
-    border-radius: 12px;
 }
 
 .results {

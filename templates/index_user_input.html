@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ao3 author's wrapped</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='quiz.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="main-site">
+
+        <h1 class="pixel-font">hi, stranger!</h1>
+        {% include 'navbar.html' %}
+
+        <p>due to the ao3 instabilities, this year things are <b>a little more manual</b></p>
+
+        <p>follow this <b>step-by-step</b> to generate your wrapped!</p>
+
+        <h5 class="pixel-font">enter your username </h5>
+        <form method="POST" action="/test_from_text" id="userForm">
+        <div>
+            <input type="text" id="usernameInput" name="usernameInput" placeholder="ao3 user or user/pseuds/pseud_you_use" style="position:left; width: 20em">
+        </div>
+
+        <h5 class="pixel-font">go to this url</h5>
+        <p id="userUrl"></p>
+
+        <h5 class="pixel-font">on that ao3 page,</h5>
+            <ol>
+                <li><b>right click</b></li>
+                <li>click on "<b>View page source</b>"</li>
+                <li><b>copy</b> the ENTIRE CONTENT (<b>ctrl + a</b> and <b>ctrl + c</b>)</li>
+                <li><b>paste it</b> below:</li>
+            </ol>
+            <textarea placeholder="your HTML goes here" label="my_html" id="userHTML" name="userHTML" style="min-height: 100px !important" required></textarea>
+            <button id="generateWrappedFromText" onclick ="randomQuote()">generate your wrapped!</button>
+        </form>
+        <p id="result"></p>
+        <div id="quotebox" class="status-box"></div>
+        <div class="row" id="quotebox">
+  <div class="text-center">
+  </div>
+</div>
+    </div>
+
+</div>
+
+<script>
+  const button = document.getElementById('questionBtn');
+  const usernameInput = document.getElementById('usernameInput');
+  const userUrl = document.getElementById('userUrl');
+  const statusBox = document.getElementById('statusBox');
+  const submitButton = document.getElementById('generateWrappedFromText');
+  const userForm = document.getElementById('userForm')
+  let author = '';
+  let author_url = '';
+
+  usernameInput.addEventListener('input', (event) => {
+      author = event.target.value;
+      userUrl.innerHTML = `<a href="https://archiveofourown.org/users/${author}/works?page=1" target="_blank">https://archiveofourown.org/users/${author}/works?page=1"</a>`
+
+  })
+
+  function displayUserUrl()
+  {
+      author = usernameInput.value;
+      document.getElementById("userUrl").innerHTML = `<a href="https://archiveofourown.org/users/${author}/works?page=1" target="_blank">https://archiveofourown.org/users/${author}/works?page=1</a> `;
+  }
+
+// Source - https://stackoverflow.com/a/37244896
+// Posted by pzp
+// Retrieved 2026-11-28, License - CC BY-SA 3.0
+
+var $quoteBox = document.getElementById('quotebox');
+
+var quotesList = [
+  {
+    quote: "Planting popcorn does not produce more popcorn",
+  }, {
+    quote: "White whale, bad whale",
+  }, {
+    quote: "Use the strobe function to disorientate your attacker",
+  }, {
+    quote: "Apply liberally to your erogenous zones",
+  }, {
+    quote: "Help me, I'm bleaching",
+  }
+];
+
+userForm.addEventListener('submit', function randomQuote() {
+  var randIdx = Math.floor(Math.random() * quotesList.length);
+  var randQuote = quotesList[randIdx];
+  setInterval(function () {
+      $quoteBox.innerHTML +=  `<p>${quotesList[idx].quote}</p>`, 3000
+  });
+
+});
+</script>
+
+
+</body>
+</html>

@@ -5,9 +5,13 @@ from getuseragent import UserAgent
 import random
 import logging
 def retrieve_page(url):
+    print("started")
     useragent = UserAgent("all", requestsPrefix=True).Random()
+    print("about to sleep")
     time.sleep(random.uniform(2, 5))
-    source = requests.get(url, headers=useragent)
+    print(f"useragent: {useragent}")
+    source = requests.get(url, headers=useragent, timeout =(5, 15))
+    print(source)
     return BeautifulSoup(source.text, "lxml")
 
 
@@ -35,6 +39,7 @@ def find_items(Class, base_url, item, end_url, final_part_url = ""):
     url = f"https://archiveofourown.org/{base_url}/{item}/{end_url}?page=1{final_part_url}"
     print(url)
     soup = retrieve_page(url)
+    print(soup)
     total_pages = find_total_pages(soup)
     print(f"total_pages: {total_pages}")
     items = apply_matching(soup, end_url)
@@ -46,4 +51,9 @@ def find_items(Class, base_url, item, end_url, final_part_url = ""):
             soup = retrieve_page(f"https://archiveofourown.org/{base_url}/{item}/{end_url}?page={page}{final_part_url}")
             items = apply_matching(soup, end_url)
             obj_items += [Class(i, item) for i in items]
+    return obj_items
+
+def find_items_from_text(Class, text_html):
+    items = apply_matching(text_html, "")
+    obj_items += [Class(i, item) for i in items]
     return obj_items
