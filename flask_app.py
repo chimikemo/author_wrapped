@@ -60,7 +60,7 @@ def about():
         "serve_generated_image",
         filename=f"nefer.png"
     )
-    return render_template("about.html", chibi=chibi)
+    return render_template("about.html")
 
 @app.route("/status/<author>")
 def get_status(author):
