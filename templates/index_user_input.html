@@ -14,18 +14,18 @@
         <h1 class="pixel-font">hi, stranger!</h1>
         {% include 'navbar.html' %}
 
-        <p>due to the ao3 instabilities, this year things are <b>a little more manual</b></p>
-
-        <p>follow this <b>step-by-step</b> to generate your wrapped!</p>
+        <p>welcome to the <b>ao3 wrapped for authors 2026</b>!</p>
 
         <h5 class="pixel-font">enter your username </h5>
         <form method="POST" action="/test_from_text" id="userForm">
         <div>
-            <input type="text" id="usernameInput" name="usernameInput" placeholder="ao3 user or user/pseuds/pseud_you_use" style="position:left; width: 20em">
+            <input type="text" id="usernameInput" name="usernameInput" placeholder="ao3 user or user/pseuds/pseud_you_use" style="position:left; width: 20em" required>
+            <br />
+            e.g. <b>wokeindividual</b>, or <b>mithruns/pseuds/catorus</b>
         </div>
 
         <h5 class="pixel-font">go to this url</h5>
-        <p id="userUrl"></p>
+        <p id="userUrl">type above :)</p>
 
         <h5 class="pixel-font">on that ao3 page,</h5>
             <ol>
@@ -35,7 +35,8 @@
                 <li><b>paste it</b> below</li>
                 <i>if you have more <b>than one page of works in 2026</b>, repeat the process for every page, pasting all results one below the other. </i>
             </ol>
-            <textarea placeholder="your HTML goes here" label="my_html" id="userHTML" name="userHTML" style="min-height: 100px !important" required></textarea>
+            <textarea placeholder="your HTML goes here" label="my_html" id="userHTML" name="userHTML" style="min-height: 100px !important; min-width: 300px;" required></textarea>
+            <br />
             <button id="generateWrappedFromText" onclick ="randomQuote()">generate your wrapped!</button>
         </form>
         <p id="waitMessage"></p>
@@ -69,7 +70,7 @@
   }
 
     userForm.addEventListener('submit', function () {
-    waitMessage.innerHTML =  "<b>wrapped started!</b> this should take a few seconds";
+    waitMessage.innerHTML =  "<b>wrapped started!</b> this should take a few seconds :)";
 
 });
 </script>

@@ -13,43 +13,66 @@
     <div class="main-site">
 
     <div>
-        <h1 class="pixel-font">about this</h1>
+        <h1 class="pixel-font">credits & info</h1>
         {% include 'navbar.html' %}
-        <p>made by chimive @adoroestrelitas</p>
 
-        <p>big thank you to: ade, amanda, ana, merk</p>
+        <p>
+        <table>
+        <tr>
+            <td><b>ade</b> </td>
+            <td>quiz brainstorning & categories</td>
+        </tr>
+        <tr>
+            <td><b>amanda </b> </td>
+            <td>the beautiful quiz results & categories</td>
+        </tr>
+        <tr>
+            <td><b>ana</b> </td>
+            <td>ENDLESS brainstorming (had the idea for the moodboard!!) </td>
+        </tr>
+        <tr>
+            <td><b>gui</b> </td>
+            <td>brainstorming how to make the wrapped images less ass </td>
+        </tr>
+        <tr>
+            <td><b>merk</b> </td>
+            <td>positive vibes</td>
+        </tr>
+        <tr>
+            <td><b>chimive</b> </td>
+            <td>everything else</td>
+        </tr>
+    </table>
 
-        <p>last year's wrapped isn't working as ao3 server's are blocking the attempts at connecting. the code is still
-        saved in case it can work again next year!</p>
+        <br />
+        <p><B>@adoroestrelitas</b> on twt if you get an error</p>
+
+
+        <br />
+        <p><b>there is no AI involved.</b> everything is done based on the <b>tags</b> you added to your work.
+        </p>
+
+        <br />
 
 
         <button id="regular-button">spoil the magic, i wanna know how it works</button>
         <div id="regular" style="display: none">
-            <p><b>tl;dr: the more accurately you tag your fic, the more accurate your results will be!</b></p>
+            <p><b>tl;dr: the more accurately you tag your fic, the more accurate your results will be.</b></p>
 
-            <p>the site visits your AO3 url and goes through all of your <b>public</b> works posted in the current year.
-
-            everything is done based on the <b>tags</b> you added to your work. <b>there is no AI involved.</b> </p>
-
-
-            <p>i went over ~450 popular tags and grouped them into different categories.</p>
-            <p>e.g.: happy ending and found family map into <b>hope</b>. grief and whump map into <b>hurt</b>.</p>
+            <p>i (manually) went over ~450 popular tags and grouped them into different categories. e.g.: happy ending and found family map into <b>hope</b>, grief and whump map into <b>hurt</b>.</p>
             <p>your moodboard and aura are generated based on the <b>most frequent categories</b> in your works. there's a little more to it, but thats the gist of the thing.</p>
-            <p>if your fic doesn't have any tags, there's some number magic to choose your images. :)</p>
+            <p>if your fic doesn't have any tags, or any of the mapped tags, there's some number magic to randomly choose your images. :)</p>
         </div>
         <button id="nerd-button">i'm a big nerd</button>
         <div id="nerd" style="display: none">
 
-            <p>this site is (very crudely) built in <b>python</b>, using <b>flask</b> and <b>jinja templates</b>
-            to render the different pages. the code is hosted on <b>pythonanywhere</b> on a low-price tier (which is why it isn't available all year round #stingy).</p>
-
-            <p>all images were sourced manually from <b>pinterest</b> --  i did my best to avoid AI and fanart, but I can't be 100% (specially with stuff outside of my fandom (jjk)) </p>
-
-            <p>your final result images are generated pythonically with <b>pillow</b> and <b>wand</b>, and overlays are done using <b>blend_modes</b>.</p>
-
-            <p>there's also some minor <b>javascript</b> on the buttons in this page and the loading status on the wrapped.</p>
+            <p><b>backend:</b> all python, baby. <br />
+               <b>frontend:</b> flask, jinja templates and some javascript. (it's an absolute MESS and thats why the page keeps jumping around and also I HATE JAVASCRIPT AND IT SHOWS) <br/>
+               <B>hosting:</b> a custom paid plan on pythonanywhere (thats why it's not available all year around #stingy)<br/>
+            <b>moodboard images:</b> sourced manually from pinterest --  i did my best to avoid AI images and fanart <br />
+            <b>final wrapped images:</b> generated pythonically with pillow and wand. overlays are done using blend_modes. <br/>
+            <b>pixel background and quiz results:</b> made by chimive</p>
         </div>
-
     </div>
 
 </div>
@@ -58,9 +81,11 @@
 <script>
 
     const buttonNerd = document.getElementById("nerd-button")
+    const buttonManual = document.getElementById("manual-button")
     const buttonRegular = document.getElementById("regular-button")
     let showNerd = false;
     let showRegular = false;
+    let showManual = false;
     //function to show div
     //https://stackoverflow.com/questions/71623781/displaying-the-text-when-the-button-is-clicked-in-javascript
     function showNerdDiv() {
@@ -83,8 +108,19 @@
             div.style.display = "none";
         }
     }
+    function showManualDiv() {
+        var div = document.getElementById("manual");
+        showManual = !showManual;
+        if (showManual) {
+            div.style.display = "block";
+        }
+        else {
+            div.style.display = "none";
+        }
+    }
     buttonNerd.addEventListener("click", showNerdDiv);
     buttonRegular.addEventListener("click", showRegularDiv);
+    buttonManual.addEventListener("click", showManualDiv);
 </script>
 
 

@@ -13,6 +13,7 @@
 
 }
 
+
 b {
     color: var(--olive);
     font-weight: normal;
@@ -54,6 +55,7 @@ tr.quiz-question td {
     padding: 15px 0x 10px;
     font-size: 1.2em;
     text-align: left;
+    color: #cbcbcb !important;
 }
 
 tr.quiz-answers td{
@@ -61,50 +63,50 @@ tr.quiz-answers td{
 }
 
 input.q1{
-    height: 3em;
-    width: 3em;
+    height: 3em !important;
+    width: 3em !important;
     color: aqua;
 }
 input.q2{
-    height: 2.1em;
-    width: 2.1em;
+    height: 2.1em !important;
+    width: 2.1em !important;
 }
 input.q3{
-    height: 1.5em;
-    width: 1.5em;
+    height: 1.5em !important;
+    width: 1.5em !important;
 }
 
 input[type='radio'] {
-    border: 2px solid var(--olive);
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--font-color);
+    border-radius: 50%;
+    cursor: pointer;
+    display: inline-grid;
+    place-content: center;
+    background-color: transparent;
+    transition: border-color 0.2s, background-color 0.2s;
 }
 
-input[type='radio']:hover:before {
-  border-radius: 50%;
-  opacity: 1;
-  accent-color: var(--olive);
-}
 
-input[type='radio']:before {
-  content: '';
-  display: block;
-  width: 60%;
-  height: 60%;
-  margin: 10%; /* Keeping margin only 10% */
-  padding: 10%; /* Increase the inner area for pushing the border out of the circle */
-  border-radius: 50%;
-  transition-duration: 0.2s;
-  color: var(--dark-background);
-  background-color: var(--dark-background);
-}
 
+input[type='radio']:not(:checked):hover {
+  border-color: var(--olive) !important;
+  background-color: var(--olive);
+}
 input[type='radio']:checked {
-  accent-color: var(--olive);
-    background-color:transparent;
+  border-color: var(--olive) !important;
+  background-color: var(--olive);
 }
 input[type='radio']:checked:before {
-  accent-color: var(--cyan);
-        background-color:transparent;
-
+  border-color: var(--olive) !important;
+  background-color: var(--olive);
+}
+input[type='radio']:checked:hover {
+  border-color: var(--light-green) !important;
+  background-color: var(--light-green);
 }
 
 /* https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Aligning_items */
