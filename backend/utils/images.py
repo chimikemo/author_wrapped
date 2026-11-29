@@ -94,37 +94,53 @@ def create_collage_for_author(list_of_works, json_tags, size, out_file, gradient
     char_counter = Counter(char_tags)
 
     try:
-        top2_char = [i[0] for i in char_counter.most_common(2)]
+        top10_char = [i[0] for i in char_counter.most_common(10)]
     except:
-        try:
-            top2_char = [i[0] for i in char_counter.most_common(1)]
-        except:
-            top2_char = False
+        top10_char = False
 
-    top_tags = []
-
+    top_tags = [] #tags that will go into the wrapped
+    top_tags_fic = [] #most used tags in the fic
+    print(f"top 10 characters: {top10_char}")
     t_count = Counter(tags)
-    if top2_char:
-        if len(top2_char) > 0 and Path(f"characters/{top2_char[0]}").is_dir():
-            top_tags.append(f"characters/{top2_char[0]}")
-            top_tags = [i[0] for i in t_count.most_common(8)]
+    top_char = False
+    if top10_char:
+        for i in range (0, 10):
+            if Path(f"backend/images/tags/characters/{top10_char[i]}").is_dir():
+                top_tags.append(f"characters/{top10_char[i]}")
+                top_char = {top10_char[i]}
+                print(f"top char: {top_char}")
+                top_tags_fic += [i[0] for i in t_count.most_common(8)]
 
-        elif len(top2_char) > 1 and Path(f"characters/{top2_char[1]}").is_dir():
-            top_tags.append(f"characters/{top2_char[1]}")
-            top_tags = [i[0] for i in t_count.most_common(8)]
-        else:
-            top_tags = [i[0] for i in t_count.most_common(9)]
+                break
+        if not (top_char): #no folder for any oftop 10 chars
+            top_tags_fic = [i[0] for i in t_count.most_common(9)]
     else:
-        top_tags = [i[0] for i in t_count.most_common(9)]
+        top_tags_fic = [i[0] for i in t_count.most_common(9)]
 
 
     while len(top_tags) < 9:
-        top_tags.append(random.choice(filler_images))
+        top_tags.append(random.choice(top_tags_fic))
+    print(f"top tags: {top_tags}")
 
     chosen_images = []
+
     random.shuffle(top_tags)
 
-    for s in top_tags:
+    for s in set(top_tags):
         possible_images = glob.glob(f"backend/images/tags/{s}/*.jpg")
-        chosen_images.extend(random.sample(possible_images, k=min(len(possible_images), 1)))
+        tag_occurences = top_tags.count(s)
+        print(f"tag {s} shows up {tag_occurences} times")
+        chosen_images.extend(random.sample(possible_images, k=min(tag_occurences, len(possible_images))))
+
+    print(f"len(chosen_images): {len(chosen_images)}")
+    # for cases where there are no tags / not enough images
+    if len(chosen_images) < 8:
+        top_tags.append(random.sample(filler_images, 9 - len(chosen_images)))
+        print(f"top tags with fillers: {top_tags}")
+
+        for s in set(top_tags):
+            possible_images = glob.glob(f"backend/images/tags/{s}/*.jpg")
+            tag_occurences = top_tags.count(s)
+            chosen_images.extend(random.sample(possible_images, k=min(tag_occurences, len(possible_images))))
+
     make_collage(chosen_images, size, out_file, gradient_bg)

@@ -25,13 +25,14 @@ def authors_top_5(list_of_works):
     for work in list_of_works:
         total_tags.extend(work.tags)
         total_words += work.words
+        total_characters.extend(work.characters)
         total_ships.extend(work.ships)
     tags = get_top_5(total_tags)
-    print(tags)
+    print(f"top 5 tags: {tags}")
     characters = get_top_5(total_characters)
-    print(characters)
+    print(f"top 5 characters: {characters}")
     ships = get_top_5(total_ships)
-    print(ships)
+    print(f"top 5 ships: {ships}")
     print("author's top5 fully identified")
     return tags, characters, ships, total_words
 
@@ -46,7 +47,9 @@ def print_top5(image, section_name, top5_list, font_title, font_text, spacing, v
 
 
 def get_character_pic(characters):
+    print(f"author's cahracters: {characters}")
     for c in characters:
+
         try:
             pics = glob.glob(f"backend/images/tags/characters/{c}/*.jpg")
             pic = random.choice(pics)
