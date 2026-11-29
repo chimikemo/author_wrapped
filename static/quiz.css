@@ -6,9 +6,9 @@
     --dark-background: #070e0d;
     --light-green: #CAEA79;
     --green: #9DEF54;
-    --olive: #93BC16;
-    --cyan: #18F9EA;
-    --turquoise: #34A48F;
+    --olive: #46c49e;
+    --cyan: #b4fff4;
+    --turquoise: #2ce0c5;
     --font-color: #838383;
 
 }
@@ -19,6 +19,14 @@ b {
     font-weight: normal;
 }
 
+
+a {
+    color: var(--turquoise);
+}
+
+a:hover {
+    color: var(--cyan);
+}
 
 body {
     background: var(--dark-background);
