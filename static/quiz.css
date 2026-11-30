@@ -101,19 +101,19 @@ input[type='radio'] {
 
 
 input[type='radio']:not(:checked):hover {
-  border-color: var(--olive) !important;
+  border-color: var(--cyan) !important;
   background-color: var(--olive);
 }
 input[type='radio']:checked {
-  border-color: var(--olive) !important;
+  border-color: var(--cyan) !important;
   background-color: var(--olive);
 }
 input[type='radio']:checked:before {
-  border-color: var(--olive) !important;
+  border-color: var(--cyan) !important;
   background-color: var(--olive);
 }
 input[type='radio']:checked:hover {
-  border-color: var(--light-green) !important;
+  border-color: var(--cyan) !important;
   background-color: var(--light-green);
 }
 
