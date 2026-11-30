@@ -55,14 +55,6 @@ def page_not_fount(e):
 
 @app.route("/about")
 def about():
-<<<<<<< HEAD
-
-    chibi = url_for(
-        "serve_generated_image",
-        filename=f"nefer.png"
-    )
-=======
->>>>>>> c912334 (adding new aura names + about page fix)
     return render_template("about.html")
 
 @app.route("/status/<author>")
