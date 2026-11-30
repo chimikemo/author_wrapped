@@ -113,6 +113,7 @@ def get_works_from_html():
             items = apply_matching(soup, "works")
             list_of_works = [Work(i, author_name) for i in items]
             shortened_author_name = author_name.split("/")[-1]
+
             if len(list_of_works) == 0:
                 abort(404, description="This author has no works at all. Are you sure you pasted the HTML correctly?")
             log(author_name, "filtering out works from 2026...")

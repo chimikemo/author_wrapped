@@ -8,6 +8,47 @@ body {
     height: 100%;
 }
 
+/* trying to make it not shit on mobile */
+
+
+@media screen {
+  body {
+    width: 75%;
+  }
+    .main-site{
+    width: 100% !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: justify !important;
+    padding: 1rem;
+    line-height: 2em;
+    }
+
+    input.q1{
+    height: 3em !important;
+    width: 3em !important;
+    color: aqua;
+    }
+    input.q2{
+        height: 2.1em !important;
+        width: 2.1em !important;
+    }
+    input.q3{
+        height: 1.5em !important;
+        width: 1.5em !important;
+    }
+
+}
+
+@media print {
+  body {
+    width: 100%;
+  }
+}
+
+
+
 .container {
     text-align: center;
     display: flex;
@@ -114,14 +155,6 @@ button:hover {
 
 .results {
     overflow-x: hidden;
-}
-
-/* trying to make it not shit on mobile */
-
-@media (max-width: 1000px) {
-    body, #usernameInput, #generateBtn {
-        font-size: 2.5rem;
-    }
 }
 
 
