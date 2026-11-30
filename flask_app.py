@@ -126,7 +126,6 @@ def get_works_from_html():
                 print("This author hasn't published in 2026 -- proceeding with historical wrapped")
 
             os.makedirs(f"backend/images/generated_images/{shortened_author_name}", exist_ok=True)
-
             colors = ["blue", "pink", "orange", "purple", "green", "red"]
             color = random.choice(colors)
 
