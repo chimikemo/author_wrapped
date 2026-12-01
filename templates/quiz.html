@@ -1,24 +1,15 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>ao3 author's wrapped</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='quiz.css') }}">
+{% extends "base.html" %}
 
-</head>
-<body>
-<meta name="viewport" content="width=640"/>
+{% block content %}
+<div>
 
-<div class="container">
-
-    <div class="main-site">
-        <h1 class="pixel-font">what type of fic writer are you?</h1>
-         {% include 'navbar.html' %}
+    <div>
+        <h1>what type of fic writer are you?</h1>
         <div>
             <p>answer these 20 questions and find out!</p>
 
             <form action="{{ url_for('submit_form') }}" method="POST">
-                <table>
+                <table >
                     {% for row in questions %}
                     <tr class="quiz-question">
                         <td colspan="7">{{row.question}}</td>
@@ -36,7 +27,7 @@
 
                     {% endfor %}
                 </table>
-                <button type="submit">submit</button>
+                <button type="submit" class="btn btn-light mb-3">submit</button>
             </form>
 
         </div>
@@ -47,9 +38,8 @@
 
 </div>
 
-<script>
-</script>
-
 
 </body>
 </html>
+
+{% endblock %}

@@ -1,58 +1,52 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>ao3 author's wrapped</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='quiz.css') }}">
-</head>
-<body>
-<meta name="viewport" content="user-scalable = yes">
+{% extends "base.html" %}
 
+{% block content %}
+<div>
 
-<div class="container">
+    <div>
 
-    <div class="main-site">
-
-        <h1 class="pixel-font">ao3 wrapped for authors!</h1>
-        {% include 'navbar.html' %}
-
-        <p>get your wrapped in just a few steps!</p>
-
-        <h5 class="pixel-font">1. enter your username </h5>
-        <form method="POST" action="/test_from_text" id="userForm">
+        <h1>1. enter your username </h1>
+        <form method="POST" action="/wrapped_result" id="userForm">
         <div>
-            <input type="text" id="usernameInput" name="usernameInput" placeholder="ao3 user or user/pseuds/pseud_you_use" style="position:left; width: 20em" required>
-            <br />
+            <input class="form-control"  type="text" id="usernameInput" name="usernameInput" placeholder="ao3 user or user/pseuds/pseud_you_use" style="position:left; width: 20em" required>
             e.g. <b>wokeindividual</b>, or <b>mithruns/pseuds/catorus</b>
         </div>
 
-        <h5 class="pixel-font">2. go to this url</h5>
+        <h5>2. go to this url</h5>
         <p id="userUrl">type your username above :)</p>
 
-        <h5 class="pixel-font">3. on that ao3 page,</h5>
+        <h5>3. on that ao3 page,</h5>
             <ol>
                 <li><b>right click</b></li>
                 <li>click on "<b>View page source</b>"</li>
                 <li><b>copy</b> the ENTIRE CONTENT (<b>ctrl + a</b> and <b>ctrl + c</b>)</li>
                 <li><b>paste it</b> below</li>
-
+                <li><b>click the button!</b> it should take under a minute</li>
             </ol>
-            <p>                <i>if you have more <b>than one page of works</b>, repeat the process for every page, pasting all results one below the other. </i>
+            <p> <i>if you have more <b>than one page of works</b>, repeat the process for every page, pasting all results one below the other. </i>
 </p>
-            <textarea placeholder="your HTML goes here" label="my_html" id="userHTML" name="userHTML" style="min-height: 100px !important; min-width: 300px;" required></textarea>
+
+        
+            <textarea class="form-control"  placeholder="your HTML goes here" label="my_html" id="userHTML" name="userHTML" style="min-height: 100px !important; max-width: 500px;" required></textarea>
             <br />
-            <button id="generateWrappedFromText" onclick ="randomQuote()">generate your wrapped!</button>
-                        <p>if published in 2026 -> it'll only consider your 2026 fics. <br/>
-                        if you didn't publish in 2026 -> it'll consider your workds from all years</p>
+            <button id="generateWrappedFromText" onclick ="randomQuote()" class="btn btn-light mb-3">generate your wrapped!</button>
 
         </form>
-        <p id="waitMessage"></p>
-  <div class="text-center">
+        <p id="waitMessage"> </p>
+                                <p>if published in 2026 -> it'll only consider your 2026 fics. <br/>
+                        if you didn't publish in 2026 -> it'll consider your workds from all years</p>
+
+  <div>
   </div>
 </div>
     </div>
 
-</div>
+
+
+
+
+
+
 
 <script>
   const button = document.getElementById('questionBtn');
@@ -77,7 +71,14 @@
   }
 
     userForm.addEventListener('submit', function () {
-    waitMessage.innerHTML =  "<b>wrapped started!</b> this should take a few seconds :)";
+    waitMessage.innerHTML =  "\n" +
+        "<div class=\"spinner-border text-light\" role=\"status\">\n" +
+        "  <span class=\"sr-only\"></span>" +
+        "</div>  <div> </div>";
+    waitMessage.innerHTML =  "\n" +
+        "<div class=\"spinner-border text-light\" role=\"status\">\n" +
+        "  <span class=\"sr-only\"></span>" +
+        "</div>  <div> </div>";
 
 });
 </script>
@@ -85,3 +86,5 @@
 
 </body>
 </html>
+    {% endblock %}
+

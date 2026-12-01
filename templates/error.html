@@ -1,9 +1,22 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>ooops!!</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='quiz.css') }}">
+{% extends "base.html" %}
+
+{% block content %}
+<div>
+
+    <div>
+
+        <h1>error!</h1>
+        {% include 'navbar.html' %}
+        <p>Are you sure you pasted the correct HTML?</p>
+
+</div>
+</div>
+
+
+
+
+
+tatic', filename='quiz.css') }}">
 </head>
 <body>
 <meta name="viewport" content="width=640"/>
@@ -23,3 +36,4 @@
 
 
 </html>
+{% endblock %}

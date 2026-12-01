@@ -12,10 +12,12 @@ from collections import defaultdict, deque
 import time
 import csv
 from bs4 import BeautifulSoup
+from flask_bootstrap import Bootstrap4
 
 updates = defaultdict(list)
 
 app = Flask(__name__)
+bootstrap = Bootstrap4(app)
 app.secret_key = "chimikemo"
 
 # setting up queue so it hopefully wont break on pythonanywhere
@@ -57,6 +59,11 @@ def page_not_fount(e):
 def about():
     return render_template("about.html")
 
+
+@app.route("/credits")
+def credits():
+    return render_template("credits.html")
+
 @app.route("/status/<author>")
 def get_status(author):
     return jsonify(updates.get(author, []))
@@ -74,11 +81,7 @@ def quiz():
     with open ('backend/quiz/questions.csv', mode='r', encoding='utf-8') as file:
         questions = csv.DictReader(file)
 
-        chibi = url_for(
-            "serve_generated_image",
-            filename=f"haitham.png"
-        )
-        return render_template("quiz.html", questions=questions, chibi=chibi)
+        return render_template("quiz.html", questions=questions)
 
 @app.route("/quiz-result", methods=['POST'])
 def submit_form():
@@ -100,7 +103,7 @@ def serve_generated_image(filename):
     base_dir = os.path.join(current_app.root_path, "backend", "images", "generated_images")
     return send_from_directory(base_dir, filename)
 
-@app.route("/test_from_text", methods=[ "POST", "GET"])
+@app.route("/wrapped_result", methods=[ "POST", "GET"])
 def get_works_from_html():
     if request.method == "POST":
         try:

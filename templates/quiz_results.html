@@ -1,31 +1,22 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>ao3 author's wrapped</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='quiz.css') }}">
+{% extends "base.html" %}
 
-</head>
-<body>
-<meta name="viewport" content="width=640"/>
+{% block content %}
 
-<div class="container box">
-        <h1 class="pixel-font">your author type is...</h1>
-        {% include 'navbar.html' %}
 
-    <div class ="results">
-        <h1 class="pixel-font">{{your_type.name}}</h1>
-        <h2>{{your_result}}</h2>
 
-        <p>{{your_type.description}}</p>
-
+<div class="container">
+  <div class="row">
+    <div class="col">
     </div>
+    <div class="col-8">
+        <h1>{{your_type.name}}</h1>
+        <h2 style="margin:3px 0px 8px 0px">{{your_result}}</h2>
 
+        <p style="margin-top:8px !important">{{your_type.description}}</p>
+    </div>
+    <div class="col">
+    </div>
+  </div>
 </div>
 
-<script>
-</script>
-
-
-</body>
-</html>
+{% endblock %}
