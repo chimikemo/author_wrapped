@@ -12,12 +12,10 @@ from collections import defaultdict, deque
 import time
 import csv
 from bs4 import BeautifulSoup
-from flask_bootstrap import Bootstrap4
 
 updates = defaultdict(list)
 
 app = Flask(__name__)
-bootstrap = Bootstrap4(app)
 app.secret_key = "chimikemo"
 
 # setting up queue so it hopefully wont break on pythonanywhere
