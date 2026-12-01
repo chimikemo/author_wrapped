@@ -34,9 +34,9 @@ def match_aura (mapped_tags, aura_names, non_smut_flag = False, random_flag = Fa
     return random.choice(match1), random.choice(match2)
 
 def create_aura_image_new(author_name, aura1, aura2, out_file, gradient_bg, geometric_bg):
-    img = Image.new('RGB', (3076, 3076), "rgb(0,0,0)")
+    img = Image.new('RGB', (1538, 1538), "rgb(0,0,0)")
     side_image = Image.open(geometric_bg).convert("RGBA")
-    side_image = side_image.crop((0,0,800, side_image.height))
+    side_image = side_image.crop((0,0,400, side_image.height))
     img.paste(side_image, (0, 0), side_image)
     I1 = ImageDraw.Draw(img)
 
@@ -55,15 +55,15 @@ def create_aura_image_new(author_name, aura1, aura2, out_file, gradient_bg, geom
         "CreatoDisplay-Thin.otf"
     )
 
-    font_bold = ImageFont.truetype(font_bold_path, 350)
-    font_thin = ImageFont.truetype(font_thin_path, 250)
+    font_bold = ImageFont.truetype(font_bold_path, 175)
+    font_thin = ImageFont.truetype(font_thin_path, 125)
 
     white = (255, 255, 255)
-    I1.text((600, 520), "your fic writer", font=font_thin, fill=white)
-    I1.text((600, 770), "aura is", font=font_thin, fill=white)
-    I1.text((600, 1330), f"{aura1}", font=font_bold, fill=white)
-    I1.text((800, 1800), "&", font=font_thin, fill=white)
-    I1.text((600, 2000), f"{aura2}", font=font_bold, fill=white)
+    I1.text((300, 260), "your fic writer", font=font_thin, fill=white)
+    I1.text((300, 385), "aura is", font=font_thin, fill=white)
+    I1.text((300, 660), f"{aura1}", font=font_bold, fill=white)
+    I1.text((400, 900), "&", font=font_thin, fill=white)
+    I1.text((300, 1000), f"{aura2}", font=font_bold, fill=white)
     temp_img_file = f"backend/images/generated_images/temp_{author_name}_aura.png"
     img.save(temp_img_file)
     apply_blend_mode(temp_img_file, gradient_bg, out_file, "addition", 0.3)
@@ -71,7 +71,7 @@ def create_aura_image_new(author_name, aura1, aura2, out_file, gradient_bg, geom
 
 
 def create_aura_image(author_name, aura1, aura2, out_file, gradient_bg):
-    img = Image.new('RGB', (3076, 3076), "rgb(0,0,0)")
+    img = Image.new('RGB', (1538, 1538), "rgb(0,0,0)")
     I1 = ImageDraw.Draw(img)
 
     font_bold_path = os.path.join(
@@ -89,15 +89,15 @@ def create_aura_image(author_name, aura1, aura2, out_file, gradient_bg):
         "CreatoDisplay-Thin.otf"
     )
 
-    font_bold = ImageFont.truetype(font_bold_path, 400)
-    font_thin = ImageFont.truetype(font_thin_path, 300)
-    font_url = ImageFont.truetype(font_thin_path, 120)
+    font_bold = ImageFont.truetype(font_bold_path, 200)
+    font_thin = ImageFont.truetype(font_thin_path, 150)
+    font_url = ImageFont.truetype(font_thin_path, 60)
 
     white = (255, 255, 255)
-    I1.text((200, 500), "your fic writer aura is", font=font_thin, fill=white)
-    I1.text((200, 1000), f"{aura1}", font=font_bold, fill=white)
-    I1.text((400, 1450), "&", font=font_thin, fill=white)
-    I1.text((200, 1800), f"{aura2}", font=font_bold, fill=white)
+    I1.text((100, 250), "your fic writer aura is", font=font_thin, fill=white)
+    I1.text((100, 500), f"{aura1}", font=font_bold, fill=white)
+    I1.text((200, 725), "&", font=font_thin, fill=white)
+    I1.text((100, 900), f"{aura2}", font=font_bold, fill=white)
     temp_img_file = f"backend/images/generated_images/temp_{author_name}_aura.png"
     img.save(temp_img_file)
     apply_blend_mode(temp_img_file, gradient_bg, out_file, "addition", 1.0)
