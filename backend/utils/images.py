@@ -104,18 +104,20 @@ def create_collage_for_author(list_of_works, json_tags, size, out_file, gradient
     t_count = Counter(tags)
     top_char = False
     if top10_char:
-        for i in range (0, 10):
+
+        for i in range (0, len(top10_char)):
             if Path(f"backend/images/tags/characters/{top10_char[i]}").is_dir():
                 top_tags.append(f"characters/{top10_char[i]}")
                 top_char = {top10_char[i]}
-                print(f"top char: {top_char}")
                 top_tags_fic += [i[0] for i in t_count.most_common(8)]
-
                 break
+        print(top_char)
         if not (top_char): #no folder for any oftop 10 chars
+            print("2")
             top_tags_fic = [i[0] for i in t_count.most_common(9)]
     else:
         top_tags_fic = [i[0] for i in t_count.most_common(9)]
+        print("3")
 
 
     while len(top_tags) < 9:
